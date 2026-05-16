@@ -25,7 +25,7 @@ body {
     url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e');
 
   background-size: cover;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
 /* container */
@@ -464,13 +464,16 @@ document.querySelectorAll('.acc-btn').forEach(btn => {
 /* reveal */
 const items = document.querySelectorAll('.reveal');
 
-window.addEventListener('scroll', () => {
+function reveal() {
   items.forEach(el => {
     if (el.getBoundingClientRect().top < window.innerHeight - 80) {
       el.classList.add('show');
     }
   });
-});
+}
+
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal); 
 
 </script>
 
